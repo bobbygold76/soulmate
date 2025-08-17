@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soulmate | Romantic Dining in Ngleshie Amanfro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+        
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+        .hero-image {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=60');
+            background-size: cover;
+            background-position: center;
+        }
+        /* Popup styles */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 100;
+            overflow-y: auto;
+        }
+        .popup-content {
+            background: #f8f3e6;
+            margin: 5% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 800px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Order button animation */
+        .order-btn {
+            transition: all 0.3s;
+        }
+        .order-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        /* Gallery lightbox */
+        .gallery-img {
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.03);
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .gallery-image:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-montserrat bg-[#f9f7f2] text-gray-800">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-[#2c0a0a] text-[#f8f3e6] shadow-md z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-playfair font-bold flex items-center">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=60" 
+                     alt="Soulmate Logo" 
+                     class="h-10 w-10 rounded-full mr-2">
+                Soulmate
+            </a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="hover:text-[#d4af37] transition">Home</a>
+                <a href="#order" class="hover:text-[#d4af37] transition">Order Food</a>
+                <a href="menu.html" class="hover:text-[#d4af37] transition">Menu</a>
+                <a href="gallery.html" class="hover:text-[#d4af37] transition">Gallery</a>
+                <a href="#location" class="hover:text-[#d4af37] transition">Location</a>
+                                
+
+                <a href="#reservations" class="reservation-btn bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] font-bold py-2 px-6 rounded-full transition transform hover:scale-105 hover:shadow-lg">
+                    <i class="fas fa-calendar-alt mr-2"></i> Book Now 
+                    
+                </a>
+            </div>
+            <button id="mobileMenuButton" class="md:hidden focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-[#3a0d0d] px-6 py-4">
+            <a href="#home" class="block py-2 hover:text-[#d4af37]">Home</a>
+            <a href="#order" class="block py-2 hover:text-[#d4af37]">Order Food</a>
+            <a href="menu.html" class="block py-2 hover:text-[#d4af37]">Menu</a>
+            <a href="gallery.html" class="block py-2 hover:text-[#d4af37]">Gallery</a>
+            <a href="#location" class="block py-2 hover:text-[#d4af37]">Location</a>
+            <a href="#reservations" class="block py-2 hover:text-[#d4af37]">Reservations</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 md:pt-0 h-screen flex items-center hero-image">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-playfair font-bold text-[#f8f3e6] mb-4">Soulmate</h1>
+            <p class="text-xl md:text-2xl font-dancing text-[#d4af37] mb-8">Ngleshie Amanfro's Romantic Hideaway</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="openMenuPopup()" class="bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] font-bold py-3 px-8 rounded-full inline-block transition transform hover:scale-105 hover:shadow-lg">
+                 
+                   <a href="menu.html">View Menu</a>
+                    
+
+                </button>
+                <a href="#order" class="border-2 border-[#f8f3e6] hover:border-[#d4af37] text-[#f8f3e6] font-bold py-3 px-8 rounded-full inline-block transition transform hover:scale-105">
+                    Order Now
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+
+   <!-- Order Food Section -->
+<section id="order" class="py-20 bg-gradient-to-b from-[#fff9f0] to-[#fff1e0]">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-playfair font-bold text-center text-[#4a1c1c] mb-4 animate-fade-in">Order Your Romantic Meal</h2>
+        <p class="text-center text-[#d4a373] text-xl mb-12 animate-fade-in delay-100">Tell us what you crave—we'll make it special</p>
+
+        <div class="max-w-2xl mx-auto bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-2xl border-2 border-[#f0d8c0] animate-pop-in">
+            <form id="orderForm" action="https://formspree.io/f/xldlklkb" method="POST" class="space-y-8">
+                <!-- Customer Information -->
+                <div class="space-y-6 p-6 bg-gradient-to-r from-[#f8f3e6]/30 to-[#f0e6d2]/30 rounded-xl border border-[#f0d8c0]">
+                    <h3 class="text-2xl font-playfair font-bold text-[#4a1c1c] flex items-center">
+                        <span class="bg-[#d4a373] text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        Your Information
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="block text-[#4a1c1c] font-medium">Full Name*</label>
+                            <input type="text" name="name" required 
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-[#4a1c1c] font-medium">Phone Number*</label>
+                            <input type="tel" name="phone" required 
+                                   class="w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                                   placeholder="+233">
+                        </div>
+                        <div class="md:col-span-2 space-y-1">
+                            <label class="block text-[#4a1c1c] font-medium">Delivery Address*</label>
+                            <textarea name="address" required 
+                                      class="w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                                      rows="2" placeholder="House number, street, landmarks"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Order Items -->
+                <div class="space-y-6 p-6 bg-gradient-to-r from-[#f8f3e6]/30 to-[#f0e6d2]/30 rounded-xl border border-[#f0d8c0]">
+                    <h3 class="text-2xl font-playfair font-bold text-[#4a1c1c] flex items-center">
+                        <span class="bg-[#d4a373] text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-utensils"></i>
+                        </span>
+                        Your Custom Order
+                    </h3>
+                    
+                    <div id="customItemsContainer">
+                        <!-- Default first item field -->
+                        <div class="custom-item grid grid-cols-12 gap-4 mb-4 items-end">
+                            <div class="col-span-8 md:col-span-9 relative">
+                                <label class="block text-[#4a1c1c] font-medium mb-1">Item Description*</label>
+                                <input type="text" name="item1" required 
+                                       class="item-search w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                                       placeholder="E.g., Jollof Rice with Grilled Tilapia">
+                            </div>
+                            <div class="col-span-3 md:col-span-2">
+                                <label class="block text-[#4a1c1c] font-medium mb-1">Price (₵)*</label>
+                                <input type="number" name="price1" min="0" step="0.01" required 
+                                       class="item-price w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                                       placeholder="₵">
+                            </div>
+                            <div class="col-span-1 flex justify-end">
+                                <button type="button" onclick="removeItem(this)" class="mb-1 text-[#d4a373] hover:text-[#b08052] transition">
+                                    <i class="fas fa-times text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add More Items Button -->
+                    <button type="button" onclick="addItem()" 
+                            class="flex items-center justify-center w-full py-3 border-2 border-dashed border-[#d4a373] text-[#d4a373] rounded-lg hover:bg-[#f8f3e6] transition">
+                        <i class="fas fa-plus mr-2"></i> Add Another Item
+                    </button>
+                </div>
+
+                <!-- Delivery Options -->
+                <div class="space-y-6 p-6 bg-gradient-to-r from-[#f8f3e6]/30 to-[#f0e6d2]/30 rounded-xl border border-[#f0d8c0]">
+                    <h3 class="text-2xl font-playfair font-bold text-[#4a1c1c] flex items-center">
+                        <span class="bg-[#d4a373] text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-truck"></i>
+                        </span>
+                        Delivery Options
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="delivery-option cursor-pointer">
+                            <input type="radio" name="delivery" value="Home Delivery (₵15)" checked 
+                                   class="hidden peer" onchange="calculateTotal()">
+                            <div class="p-4 border-2 border-[#e8c9a9] rounded-xl peer-checked:border-[#d4a373] peer-checked:bg-[#f8f3e6] peer-checked:ring-2 peer-checked:ring-[#d4a373]/30 transition-all duration-300 hover:shadow-md">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 rounded-full border-2 border-[#e8c9a9] peer-checked:border-[#d4a373] peer-checked:bg-[#d4a373] flex items-center justify-center mr-3 transition-all duration-200">
+                                        <div class="w-3 h-3 rounded-full bg-white"></div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#4a1c1c]">Home Delivery</h4>
+                                        <p class="text-sm text-[#d4a373]">₵15 (within Ngleshie Amanfro)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                        
+                        <label class="delivery-option cursor-pointer">
+                            <input type="radio" name="delivery" value="Restaurant Pickup (Free)" 
+                                   class="hidden peer" onchange="calculateTotal()">
+                            <div class="p-4 border-2 border-[#e8c9a9] rounded-xl peer-checked:border-[#d4a373] peer-checked:bg-[#f8f3e6] peer-checked:ring-2 peer-checked:ring-[#d4a373]/30 transition-all duration-300 hover:shadow-md">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 rounded-full border-2 border-[#e8c9a9] peer-checked:border-[#d4a373] peer-checked:bg-[#d4a373] flex items-center justify-center mr-3 transition-all duration-200">
+                                        <div class="w-3 h-3 rounded-full bg-white"></div>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-[#4a1c1c]">Restaurant Pickup</h4>
+                                        <p class="text-sm text-[#d4a373]">Free (30-45 minute wait)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Special Instructions -->
+                <div class="space-y-2">
+                    <label class="block text-[#4a1c1c] font-medium">Special Instructions</label>
+                    <textarea name="instructions" 
+                              class="w-full px-4 py-3 rounded-xl border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                              rows="3" placeholder="Allergies, dietary restrictions, etc."></textarea>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="bg-white p-6 rounded-xl border-2 border-[#e8c9a9] space-y-3 shadow-sm">
+                    <h3 class="text-xl font-playfair font-bold text-[#4a1c1c] flex items-center">
+                        <span class="bg-[#d4a373] text-white p-2 rounded-full mr-3">
+                            <i class="fas fa-receipt"></i>
+                        </span>
+                        Order Summary
+                    </h3>
+                    
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span class="text-[#4a1c1c]">Subtotal:</span>
+                            <span id="subtotal" class="font-medium">₵0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#4a1c1c]">Delivery Fee:</span>
+                            <span id="deliveryFee" class="font-medium">₵15.00</span>
+                        </div>
+                        <div class="border-t border-[#e8c9a9] pt-2 flex justify-between">
+                            <span class="text-[#4a1c1c] font-bold">Total:</span>
+                            <span id="total" class="text-xl font-bold text-[#d4a373]">₵15.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-[#d4a373] to-[#c19162] hover:from-[#c19162] hover:to-[#b08052] text-white font-bold py-4 px-6 rounded-xl transition-all duration-300 transform hover:scale-[1.02] shadow-lg hover:shadow-[#d4a373]/30 flex items-center justify-center space-x-2">
+                    <span>Place Your Order</span>
+                    <i class="fas fa-paper-plane transition-transform duration-300 group-hover:translate-x-1"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+// JavaScript for dynamic form fields and calculations
+let (itemCount) = 1;
+
+function addItem() {
+    itemCount++;
+    const container = document.getElementById('customItemsContainer');
+    const newItem = document.createElement('div');
+    newItem.className = 'custom-item grid grid-cols-12 gap-4 mb-4 items-end';
+    newItem.innerHTML = `
+        <div class="col-span-8 md:col-span-9">
+            <label class="block text-[#4a1c1c] font-medium mb-1">Item Description*</label>
+            <input type="text" name="item${itemCount}" required 
+                   class="item-search w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                   placeholder="E.g., Jollof Rice with Grilled Tilapia">
+        </div>
+        <div class="col-span-3 md:col-span-2">
+            <label class="block text-[#4a1c1c] font-medium mb-1">Price (₵)*</label>
+            <input type="number" name="price${itemCount}" min="0" step="0.01" required 
+                   class="item-price w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                   placeholder="₵" oninput="calculateTotal()">
+        </div>
+        <div class="col-span-1 flex justify-end">
+            <button type="button" onclick="removeItem(this)" class="mb-1 text-[#d4a373] hover:text-[#b08052] transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+    `;
+    container.appendChild(newItem);
+}
+
+function removeItem(button) {
+    if(document.querySelectorAll('.custom-item').length > 1) {
+        button.closest('.custom-item').remove();
+        calculateTotal();
+    }
+}
+
+function calculateTotal() {
+    let subtotal = 0;
+    
+    // Calculate sum of all item prices
+    document.querySelectorAll('.item-price').forEach(input => {
+        const price = parseFloat(input.value) || 0;
+        subtotal += price;
+    });
+    
+    // Get delivery fee
+    const deliveryOption = document.querySelector('input[name="delivery"]:checked').value;
+    const deliveryFee = deliveryOption.includes('₵15') ? 15 : 0;
+    
+    // Calculate total
+    const total = subtotal + deliveryFee;
+    
+    // Update display
+    document.getElementById('subtotal').textContent = `₵${subtotal.toFixed(2)}`;
+    document.getElementById('deliveryFee').textContent = `₵${deliveryFee.toFixed(2)}`;
+    document.getElementById('total').textContent = `₵${total.toFixed(2)}`;
+}
+
+// Initialize calculation on page load
+document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners to existing price inputs
+    document.querySelectorAll('.item-price').forEach(input => {
+        input.addEventListener('input', calculateTotal);
+    });
+    
+    // Initial calculation
+    calculateTotal();
+});
+
+// Form submission handler
+document.getElementById('orderForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: {
+            'Accept': 'application/json'
+        }
+    });
+    
+    if (response.ok) {
+        alert('Order placed successfully! We will contact you shortly.');
+        form.reset();
+        // Reset to first item only
+        const items = document.querySelectorAll('.custom-item');
+        for (let i = 1; i < items.length; i++) {
+            items[i].remove();
+        }
+        itemCount = 1;
+        calculateTotal();
+    } else {
+        alert('There was an error submitting your order. Please try again.');
+    }
+});
+</script>
+
+
+
+<script>
+// JavaScript for dynamic form fields
+let (itemCount) = 1;
+
+function addItem() {
+    itemCount++;
+    const container = document.getElementById('customItemsContainer');
+    const newItem = document.createElement('div');
+    newItem.className = 'custom-item grid grid-cols-12 gap-4 mb-4 items-end';
+    newItem.innerHTML = `
+        <div class="col-span-8 md:col-span-9">
+            <label class="block text-[#4a1c1c] font-medium mb-1">Item Description*</label>
+            <input type="text" name="item${itemCount}" required 
+                   class="item-search w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                   placeholder="E.g., Jollof Rice with Grilled Tilapia">
+        </div>
+        <div class="col-span-3 md:col-span-2">
+            <label class="block text-[#4a1c1c] font-medium mb-1">Price (₵)*</label>
+            <input type="number" name="price${itemCount}" min="0" step="0.01" required 
+                   class="item-price w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                   placeholder="₵">
+        </div>
+        <div class="col-span-1 flex justify-end">
+            <button type="button" onclick="removeItem(this)" class="mb-1 text-[#d4a373] hover:text-[#b08052] transition">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+    `;
+    container.appendChild(newItem);
+}
+
+function removeItem(button) {
+    if(document.querySelectorAll('.custom-item').length > 1) {
+        button.closest('.custom-item').remove();
+    }
+}
+</script>
+    
+
+
+
+<script>
+    // Sample menu data (replace with your actual menu)
+    const menuItems = [
+        { name: "Truffle Banku Bites", price: 45.00 },
+        { name: "Plantain Bruschetta", price: 38.00 },
+        { name: "Jollof Risotto", price: 65.00 },
+        { name: "Grilled Tilapia", price: 75.00 },
+        { name: "Waakye Supreme", price: 50.00 },
+        { name: "Fufu with Light Soup", price: 55.00 },
+        { name: "Jollof Rice with Grilled Tilapia", price: 80.00 },
+        { name: "Banku with Okro Soup", price: 60.00 },
+        { name: "Red Red with Plantain", price: 45.00 },
+        { name: "Kelewele with Peanuts", price: 35.00 }
+    ];
+
+    // Add new item field with autocomplete
+    function addItem() {
+        const container = document.getElementById('customItemsContainer');
+        const newItem = document.createElement('div');
+        newItem.className = 'custom-item grid grid-cols-12 gap-4 mb-4 items-end';
+        newItem.innerHTML = `
+            <div class="col-span-8 md:col-span-9 relative">
+                <label class="block text-[#4a1c1c] font-medium mb-1">Item Description*</label>
+                <input type="text" name="item[]" required 
+                       class="item-search w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                       placeholder="E.g., Jollof Rice with Grilled Tilapia" autocomplete="off">
+                <div class="autocomplete-dropdown absolute z-10 hidden w-full mt-1 bg-white border border-[#e8c9a9] rounded-lg shadow-lg max-h-60 overflow-y-auto"></div>
+            </div>
+            <div class="col-span-3 md:col-span-2">
+                <label class="block text-[#4a1c1c] font-medium mb-1">Price (₵)*</label>
+                <input type="number" name="price[]" min="0" step="0.01" required 
+                       class="item-price w-full px-4 py-3 rounded-lg border-2 border-[#e8c9a9] focus:border-[#d4a373] focus:ring-2 focus:ring-[#d4a373]/50 transition-all duration-300" 
+                       placeholder="₵">
+            </div>
+            <div class="col-span-1 flex justify-end">
+                <button type="button" onclick="removeItem(this)" class="mb-1 text-[#d4a373] hover:text-[#b08052] transition">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        `;
+        container.appendChild(newItem);
+        initAutocomplete(newItem.querySelector('.item-search'), newItem.querySelector('.item-price'));
+    }
+
+    // Initialize autocomplete for an input field
+    function initAutocomplete(searchInput, priceInput) {
+        searchInput.addEventListener('input', function() {
+            const dropdown = this.nextElementSibling;
+            const searchTerm = this.value.toLowerCase();
+            
+            if (searchTerm.length < 2) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            // Filter matching items
+            const matches = menuItems.filter (item =>
+                item.name.toLowerCase().includes(searchTerm)
+                .slice(0, 5)) // Limit to 5 results
+
+            if (matches.length === 0) {
+                dropdown.classList.add('hidden');
+                return;
+            }
+
+            // Populate dropdown
+            dropdown.innerHTML = matches.map(item => `
+                <div class="autocomplete-item" data-price="${item.price.toFixed(2)}">
+                    ${item.name} <span class="price">₵${item.price.toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            dropdown.classList.remove('hidden');
+
+            // Handle item selection
+            dropdown.querySelectorAll('.autocomplete-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    searchInput.value = this.textContent.split('₵')[0].trim();
+                    priceInput.value = this.dataset.price;
+                    dropdown.classList.add('hidden');
+                    calculateTotal();
+                });
+            });
+        });
+
+        // Hide dropdown when clicking elsewhere
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target)) {
+                searchInput.nextElementSibling.classList.add('hidden');
+            }
+        });
+    }
+
+    // Remove item field
+    function removeItem(button) {
+        const item = button.closest('.custom-item');
+        if (document.querySelectorAll('.custom-item').length > 1) {
+            item.remove();
+            calculateTotal();
+        } else {
+            alert("You need at least one item in your order!");
+        }
+    }
+
+    // Calculate order total
+    function calculateTotal() {
+        let subtotal = 0;
+        
+        // Get all price inputs
+        const priceInputs = document.querySelectorAll('input[name="price[]"]');
+        priceInputs.forEach(input => {
+            const price = parseFloat(input.value) || 0;
+            subtotal += price;
+        });
+        
+        // Calculate delivery fee
+        const deliveryOption = document.querySelector('input[name="delivery"]:checked').value;
+        const deliveryFee = deliveryOption === 'delivery' ? 15 : 0;
+        
+        // Update displayed totals
+        document.getElementById('subtotal').textContent = `₵${subtotal.toFixed(2)}`;
+        document.getElementById('deliveryFee').textContent = `₵${deliveryFee.toFixed(2)}`;
+        document.getElementById('total').textContent = `₵${(subtotal + deliveryFee).toFixed(2)}`;
+    }
+
+    // Listen for price changes
+    document.addEventListener('input', function(e) {
+        if (e.target.name === 'price[]') {
+            calculateTotal();
+        }
+    });
+
+    // Listen for delivery option changes
+    document.querySelectorAll('input[name="delivery"]').forEach(radio => {
+        radio.addEventListener('change', calculateTotal);
+    });
+
+    // Form submission
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        submitBtn.disabled = true;
+        
+        // Collect form data
+        const formData = new FormData(this);
+        const items = [];
+        
+        // Get all items and prices
+        const itemNames = formData.getAll('item[]');
+        const itemPrices = formData.getAll('price[]');
+        
+        itemNames.forEach((name, index) => {
+            items.push({
+                name: name,
+                price: parseFloat(itemPrices[index])
+            });
+        });
+        
+        // Create order object
+        const order = {
+            customer: {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                address: formData.get('address')
+            },
+            items: items,
+            delivery: formData.get('delivery'),
+            instructions: formData.get('instructions'),
+            total: document.getElementById('total').textContent
+        };
+        
+        // In a real app, you would send this to your backend here
+        console.log('Order submitted:', order);
+        
+        // Show success message
+        const successMsg = document.createElement('div');
+        successMsg.className = 'fixed inset-0 flex items-center justify-center bg-black/50 z-50 animate-fade-in';
+        successMsg.innerHTML = `
+            <div class="bg-white p-8 rounded-2xl max-w-md text-center animate-pop-in">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-check-circle text-green-500 text-4xl"></i>
+                </div>
+                <h3 class="text-2xl font-playfair font-bold text-[#4a1c1c] mb-2">Order Confirmed!</h3>
+                <p class="text-gray-600 mb-4">We've received your custom order.</p>
+                <p class="font-medium mb-6">Total: <span class="text-[#d4a373]">${order.total}</span></p>
+                <button onclick="this.parentElement.parentElement.remove()" 
+                        class="bg-[#d4a373] hover:bg-[#c19162] text-white font-bold py-3 px-6 rounded-xl transition">
+                    Continue
+                </button>
+            </div>
+        `;
+        
+        document.body.appendChild(successMsg);
+        
+        // Reset form but keep one item field
+        this.reset();
+        calculateTotal();
+        submitBtn.innerHTML = 'Place Your Order <i class="fas fa-paper-plane ml-2"></i>';
+        submitBtn.disabled = false;
+    });
+
+    // Initialize first item's autocomplete
+    document.addEventListener('DOMContentLoaded', function() {
+        const firstSearch = document.querySelector('.item-search');
+        const firstPrice = document.querySelector('.item-price');
+        if (firstSearch && firstPrice) {
+            initAutocomplete(firstSearch, firstPrice);
+        }
+        calculateTotal();
+    });
+</script>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Delivery Option 1 -->
+                <div class="bg-[#f8f3e6] p-6 rounded-lg shadow-md text-center">
+                    <div class="bg-[#d4af37] text-[#2c0a0a] font-bold py-2 px-4 rounded-full inline-block mb-4">
+                        <i class="fas fa-motorcycle mr-2"></i> Fast Delivery
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold mb-4">Direct Delivery</h3>
+                    <p class="mb-6">Get your favorite dishes delivered within Ngleshie Amanfro in 30-45 minutes</p>
+                    <button class="order-btn bg-[#2c0a0a] hover:bg-[#3a0d0d] text-[#f8f3e6] font-bold py-3 px-6 rounded-full w-full">
+                        Order via WhatsApp <i class="fab fa-whatsapp ml-2"></i>
+                    </button>
+                </div>
+                
+                <!-- Delivery Option 2 -->
+                <div class="bg-[#f8f3e6] p-6 rounded-lg shadow-md text-center">
+                    <div class="bg-[#d4af37] text-[#2c0a0a] font-bold py-2 px-4 rounded-full inline-block mb-4">
+                        <i class="fas fa-utensils mr-2"></i> Pickup
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold mb-4">Takeaway</h3>
+                    <p class="mb-6">Place your order and pick it up at our restaurant when ready</p>
+                    <button onclick="openMenuPopup()" class="order-btn bg-[#2c0a0a] hover:bg-[#3a0d0d] text-[#f8f3e6] font-bold py-3 px-6 rounded-full w-full">
+                        View Menu & Order
+                    </button>
+                </div>
+                
+                <!-- Delivery Option 3 -->
+                <div class="bg-[#f8f3e6] p-6 rounded-lg shadow-md text-center">
+                    <div class="bg-[#d4af37] text-[#2c0a0a] font-bold py-2 px-4 rounded-full inline-block mb-4">
+                        <i class="fas fa-calendar-star mr-2"></i> Special Events
+                    </div>
+                    <h3 class="text-xl font-playfair font-bold mb-4">Catering</h3>
+                    <p class="mb-6">Order in bulk for your romantic events and special occasions</p>
+                    <button class="order-btn bg-[#2c0a0a] hover:bg-[#3a0d0d] text-[#f8f3e6] font-bold py-3 px-6 rounded-full w-full">
+                        Contact Chef <i class="fas fa-phone ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-[#f8f3e6]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-playfair font-bold text-center text-[#2c0a0a] mb-4">Our Menu</h2>
+            <p class="text-center text-[#d4af37] mb-12">Romantic dishes inspired by local flavors</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Starter 1 -->
+                <div class="menu-item flex items-start p-6 bg-white rounded-lg shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Truffle Banku Bites" 
+                         class="h-24 w-24 object-cover rounded-lg mr-6">
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-playfair font-bold text-[#2c0a0a]">Truffle Banku Bites</h3>
+                            <p class="text-[#d4af37] font-bold ml-4">₵45</p>
+                        </div>
+                        <p class="text-gray-600 mt-2">Crispy banku infused with truffle oil, served with spicy shito dip</p>
+                        <span class="inline-block mt-2 text-sm bg-[#2c0a0a] text-[#f8f3e6] px-2 py-1 rounded">Local Favorite</span>
+                    </div>
+                </div>
+                
+                <!-- Starter 2 -->
+                <div class="menu-item flex items-start p-6 bg-white rounded-lg shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Plantain Bruschetta" 
+                         class="h-24 w-24 object-cover rounded-lg mr-6">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-xl font-playfair font-bold text-[#2c0a0a]">Plantain Bruschetta</h3>
+                            <p class="text-[#d4af37] font-bold ml-4">₵38</p>
+                        </div>
+                        <p class="text-gray-600 mt-2">Grilled ripe plantain topped with tomato-herb salsa and feta</p>
+                    </div>
+                </div>
+                
+                <!-- Main 1 -->
+                <div class="menu-item flex items-start p-6 bg-white rounded-lg shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Jollof Risotto" 
+                         class="h-24 w-24 object-cover rounded-lg mr-6">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-xl font-playfair font-bold text-[#2c0a0a]">Jollof Risotto</h3>
+                            <p class="text-[#d4af37] font-bold ml-4">₵65</p>
+                        </div>
+                        <p class="text-gray-600 mt-2">Creamy risotto with Ghanaian jollof spices and grilled prawns</p>
+                    </div>
+                </div>
+                
+                <!-- Main 2 -->
+                <div class="menu-item flex items-start p-6 bg-white rounded-lg shadow-md transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Grilled Tilapia" 
+                         class="h-24 w-24 object-cover rounded-lg mr-6">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-xl font-playfair font-bold text-[#2c0a0a]">Grilled Tilapia</h3>
+                            <p class="text-[#d4af37] font-bold ml-4">₵75</p>
+                        </div>
+                        <p class="text-gray-600 mt-2">Fresh tilapia with kelewele crust, served with banku and okro stew</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="openMenuPopup()" class="inline-block border-b-2 border-[#d4af37] text-[#2c0a0a] font-bold pb-1">
+                    <a href="menu.html">View Menu</a> <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Popup -->
+    <div id="menuPopup" class="popup">
+        <div class="popup-content relative">
+            <button onclick="closeMenuPopup()" class="absolute top-4 right-4 text-2xl text-[#2c0a0a] hover:text-[#d4af37]">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="text-3xl font-playfair font-bold text-center text-[#2c0a0a] mb-8">Our Menu</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Menu Item 1 -->
+                <div class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Truffle Banku Bites" 
+                         class="h-20 w-20 object-cover rounded-lg mr-4">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-lg font-playfair font-bold text-[#2c0a0a]">Truffle Banku Bites</h3>
+                            <p class="text-[#d4af37] font-bold">₵45</p>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Crispy banku with truffle oil and shito dip</p>
+                        <button class="mt-2 bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] text-sm font-bold py-1 px-3 rounded-full">
+                            Add to Order
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 2 -->
+                <div class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Plantain Bruschetta" 
+                         class="h-20 w-20 object-cover rounded-lg mr-4">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-lg font-playfair font-bold text-[#2c0a0a]">Plantain Bruschetta</h3>
+                            <p class="text-[#d4af37] font-bold">₵38</p>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Grilled ripe plantain topped with tomato-herb salsa and feta</p>
+                        <button class="mt-2 bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] text-sm font-bold py-1 px-3 rounded-full">
+                            Add to Order
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 3 -->
+                <div class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Jollof Risotto" 
+                         class="h-20 w-20 object-cover rounded-lg mr-4">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-lg font-playfair font-bold text-[#2c0a0a]">Jollof Risotto</h3>
+                            <p class="text-[#d4af37] font-bold">₵65</p>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Creamy risotto with Ghanaian jollof spices and grilled prawns</p>
+                        <button class="mt-2 bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] text-sm font-bold py-1 px-3 rounded-full">
+                            Add to Order
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Menu Item 4 -->
+                <div class="flex items-start p-4 bg-white rounded-lg shadow-sm">
+                    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" 
+                         alt="Grilled Tilapia" 
+                         class="h-20 w-20 object-cover rounded-lg mr-4">
+                    <div>
+                        <div class="flex justify-between">
+                            <h3 class="text-lg font-playfair font-bold text-[#2c0a0a]">Grilled Tilapia</h3>
+                            <p class="text-[#d4af37] font-bold">₵75</p>
+                        </div>
+                        <p class="text-gray-600 text-sm mt-1">Fresh tilapia with kelewele crust, served with banku and okro stew</p>
+                        <button class="mt-2 bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] text-sm font-bold py-1 px-3 rounded-full">
+                            Add to Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 flex justify-between items-center">
+                <div class="font-bold text-[#2c0a0a]">
+                    <span id="itemCount">0</span> items • Total: ₵<span id="totalPrice">0.00</span>
+                </div>
+                <a href="https://wa.me/233241234567?text=I'd%20like%20to%20order%20from%20Soulmate%20Restaurant" 
+                   class="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-full">
+                    Complete Order <i class="fab fa-whatsapp ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Section with Lightbox -->
+    <section id="gallery" class="py-20 bg-[#f8f3e6]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-playfair font-bold text-center text-[#2c0a0a] mb-4">Gallery</h2>
+            <p class="text-center text-[#d4af37] mb-12">Explore our romantic ambiance</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <!-- Gallery Image 1 -->
+                <div class="gallery-img relative overflow-hidden rounded-lg h-48" onclick="openLightbox('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Restaurant Interior" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                        <i class="fas fa-search-plus text-white text-2xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 2 -->
+                <div class="gallery-img relative overflow-hidden rounded-lg h-48" onclick="openLightbox('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Candlelit Dinner" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                        <i class="fas fa-search-plus text-white text-2xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 3 -->
+                <div class="gallery-img relative overflow-hidden rounded-lg h-48" onclick="openLightbox('https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Wine collection" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                        <i class="fas fa-search-plus text-white text-2xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 4 -->
+                <div class="gallery-img relative overflow-hidden rounded-lg h-48" onclick="openLightbox('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Plated dish" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                        <i class="fas fa-search-plus text-white text-2xl"></i>
+                    </div>
+                </div>
+                
+                <!-- Gallery Image 5 -->
+                <div class="gallery-img relative overflow-hidden rounded-lg h-48 md:col-span-2" onclick="openLightbox('https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')">
+                    <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Chef preparing food" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 hover:opacity-100 transition">
+                        <i class="fas fa-search-plus text-white text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button onclick="openGalleryPopup()" class="text-[#d4af37] hover:text-[#2c0a0a] font-bold">
+                    View Full Gallery <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Lightbox -->
+    <div id="galleryLightbox" class="popup">
+        <div class="popup-content">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 text-2xl text-[#2c0a0a] hover:text-[#d4af37]">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="lightboxImage" src="" alt="" class="w-full max-h-[80vh] object-contain">
+            <div class="flex justify-between mt-4">
+                <button onclick="prevImage()" class="bg-[#2c0a0a] text-[#f8f3e6] px-4 py-2 rounded">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button onclick="nextImage()" class="bg-[#2c0a0a] text-[#f8f3e6] px-4 py-2 rounded">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Section -->
+    <section id="location" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-playfair font-bold text-center text-[#2c0a0a] mb-4">Find Us</h2>
+            <p class="text-center text-[#d4af37] mb-12">Ngleshie Amanfro's Most Romantic Spot</p>
+            
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-[#f8f3e6] p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-playfair font-bold text-[#2c0a0a] mb-6">Visit Soulmate</h3>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-[#d4af37] mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <p class="font-bold">Address:</p>
+                                    <p>Opposite Taxi Rank, Near Galilea Market</p>
+                                    <p>Ngleshie Amanfro, Ga South Municipal</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-car text-[#d4af37] mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <p class="font-bold">Landmark:</p>
+                                    <p>200m from Ga South Municipal Assembly Office Road</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <i class="fas fa-phone-alt text-[#d4af37] mt-1 mr-4 text-xl"></i>
+                                <div>
+                                    <p class="font-bold">Call Us:</p>
+                                    <p>+233 24 123 4567</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <a href="https://www.google.com/maps/dir//Galilea+Market,+Ngleshie-Amanfrom,+Ga+South+Municipal+Assembly+Office+Rd.+Opposite+Taxi+Rank,+Ngleshi+Amanfro/@5.5376113,-0.4832466,12z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0xfdfbb77ebf8c4b9:0x95ba1afe226489e!2m2!1d-0.4008446!2d5.537617?entry=ttu"
+                           class="bg-[#2c0a0a] hover:bg-[#3a0d0d] text-[#f8f3e6] font-bold py-3 px-6 rounded-full inline-flex items-center transition hover:scale-105">
+                            <i class="fas fa-directions mr-2"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 h-96 rounded-lg overflow-hidden shadow-xl border-4 border-[#d4af37]">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3975.123456789012!2d-0.4008446!3d5.537617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfdfbb77ebf8c4b9%3A0x95ba1afe226489e!2sGalilea%20Market!5e0!3m2!1sen!2sgh!4v1234567890123!5m2!1sen!2sgh" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-[#f8f3e6]">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-playfair font-bold text-center text-[#2c0a0a] mb-12">Love Stories</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-lg shadow-lg">
+                    <div class="text-[#d4af37] text-4xl mb-4">"</div>
+                    <p class="text-lg italic mb-6">We had our anniversary dinner here - the jollof risotto was unforgettable! Perfect ambiance with soft live highlife music.</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="Kwame & Ama" 
+                             class="h-12 w-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-[#2c0a0a]">Kwame & Ama</p>
+                            <p class="text-sm text-gray-500">Celebrated 5th Anniversary</p>
+                        </div>
+                    </div>
+                </div>
+                  <!-- Testimonial 2 -->
+                <div class="bg-[#f8f3e6] p-8 rounded-lg shadow-lg">
+                    <div class="text-[#d4af37] text-4xl mb-4">“</div>
+                    <p class="text-lg italic mb-6">Proposed to my fiancée here under their famous baobab tree. The staff prepared a special menu and helped with the surprise!</p>
+                    <div class="flex items-center">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" 
+                             alt="David & Efia" 
+                             class="h-12 w-12 rounded-full mr-4">
+                        <div>
+                            <p class="font-bold text-[#2c0a0a]">David & Efia</p>
+                            <p class="text-sm text-gray-500">Engagement Celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservations Section -->
+   <section id="reservations" class="py-20 bg-[#2c0a0a] text-[#f8f3e6]">
+    <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class="text-3xl font-playfair font-bold text-center mb-4">Reserve Your Table</h2>
+        <p class="text-center text-[#d4af37] mb-12">Book in advance for special occasions</p>
+        
+        <!-- Form with Formspree integration -->
+        <form action="https://formspree.io/f/xldlklkb" method="POST" class="bg-[#3a0d0d] p-8 rounded-lg shadow-md">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block mb-2">Full Name*</label>
+                    <input type="text" name="name" required 
+                           class="w-full px-4 py-3 rounded bg-[#2c0a0a] border border-[#5c1a1a] focus:ring-2 focus:ring-[#d4af37]">
+                </div>
+                <div>
+                    <label class="block mb-2">Phone Number*</label>
+                    <input type="tel" name="phone" required 
+                           class="w-full px-4 py-3 rounded bg-[#2c0a0a] border border-[#5c1a1a] focus:ring-2 focus:ring-[#d4af37]" 
+                           placeholder="+233">
+                </div>
+                <div>
+                    <label class="block mb-2">Date*</label>
+                    <input type="date" name="date" required 
+                           class="w-full px-4 py-3 rounded bg-[#2c0a0a] border border-[#5c1a1a] focus:ring-2 focus:ring-[#d4af37]">
+                </div>
+                <div>
+                    <label class="block mb-2">Time*</label>
+                    <select name="time" required 
+                            class="w-full px-4 py-3 rounded bg-[#2c0a0a] border border-[#5c1a1a] focus:ring-2 focus:ring-[#d4af37]">
+                        <option value="6:00 PM">6:00 PM</option>
+                        <option value="6:30 PM">6:30 PM</option>
+                        <option value="7:00 PM">7:00 PM</option>
+                        <option value="7:30 PM">7:30 PM</option>
+                        <option value="8:00 PM">8:00 PM</option>
+                    </select>
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block mb-2">Special Requests</label>
+                    <textarea name="requests" 
+                              class="w-full px-4 py-3 rounded bg-[#2c0a0a] border border-[#5c1a1a] focus:ring-2 focus:ring-[#d4af37]" 
+                              rows="4" placeholder="Anniversary, allergies, etc."></textarea>
+                </div>
+            </div>
+            <button type="submit" 
+                    class="mt-6 w-full bg-[#d4af37] hover:bg-[#c19b2e] text-[#2c0a0a] font-bold py-4 px-6 rounded-full transition hover:scale-105">
+                Confirm Reservation
+            </button>
+        </form>
+        
+        <div class="text-center mt-8">
+            <p class="text-gray-400">Prefer to call? <a href="tel:+233241234567" class="text-[#d4af37] font-bold">+233 24 123 4567</a></p>
+            <p class="text-gray-400 mt-2">WhatsApp: <a href="https://wa.me/233241234567" class="text-[#d4af37] font-bold">Click to Chat</a></p>
+        </div>
+    </div>
+</section>
+
+<script>
+// Enhanced form submission with success/error messages
+document.querySelector('#reservations form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const form = e.target;
+    const submitButton = form.querySelector('button[type="submit"]');
+    
+    // Show loading state
+    submitButton.disabled = true;
+    submitButton.innerHTML = 'Processing...';
+    
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (response.ok) {
+            // Success message
+            alert('Reservation confirmed! We look forward to serving you.');
+            form.reset();
+        } else {
+            throw new Error('Form submission failed');
+        }
+    } catch (error) {
+        alert('There was an error submitting your reservation. Please try again or call us.');
+    } finally {
+        // Reset button state
+        submitButton.disabled = false;
+        submitButton.innerHTML = 'Confirm Reservation';
+    }
+});
+</script>
+    <!-- Special Offer Banner -->
+    <div class="bg-[#d4af37] text-[#2c0a0a] py-4">
+        <div class="container mx-auto px-6 text-center font-bold">
+            <p>💖 <span class="underline">Romantic Dinner Package:</span> 3-course meal + wine for 2 at ₵250 only! 
+                <a href="#reservations" class="ml-2 hover:text-[#f8f3e6]">Book Now →</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/233241234567?text=Hello%20Soulmate%20Restaurant!%20I'm%20near%20Galilea%20Market%20and%20would%20like%20to%20make%20a%20reservation." 
+           class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg flex items-center justify-center w-16 h-16 transition transform hover:scale-110">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#2c0a0a] text-[#f8f3e6] py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-playfair text-xl font-bold mb-4">Soulmate</h3>
+                    <p>Ngleshie Amanfro's premier romantic dining destination, where every meal is a love story.</p>
+                </div>
+                <div>
+                    <h3 class="font-playfair text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="hover:text-[#d4af37] transition">Home</a></li>
+                        <li><a href="#menu" class="hover:text-[#d4af37] transition">Menu</a></li>
+                        <li><a href="#gallery" class="hover:text-[#d4af37] transition">Gallery</a></li>
+                        <li><a href="#location" class="hover:text-[#d4af37] transition">Location</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-playfair text-xl font-bold mb-4">Hours</h3>
+                    <ul class="space-y-2">
+                        <li>Monday - Thursday: 5PM - 10PM</li>
+                        <li>Friday - Saturday: 5PM - 11PM</li>
+                        <li>Sunday: 4PM - 9PM</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-playfair text-xl font-bold mb-4">Connect</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-[#f8f3e6] hover:text-[#d4af37] text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-[#f8f3e6] hover:text-[#d4af37] text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-[#f8f3e6] hover:text-[#d4af37] text-xl"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <p>Subscribe for romantic dining tips</p>
+                </div>
+            </div>
+            <div class="border-t border-[#f8f3e6] border-opacity-20 mt-8 pt-8 text-center">
+                <p>&copy; 2023 Soulmate Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobileMenuButton').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // Close mobile menu if open
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
+

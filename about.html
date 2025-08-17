@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FoodExpress</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #c49d1d;
+            --secondary-color: #f1faee;
+            --dark-color: #9b850c;
+            --light-color: #a8dadc;
+            --text-color: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-color);
+            padding-top: 70px;
+            padding-bottom: 20px;
+        }
+        
+        /* Main Navigation Bar */
+        .main-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .main-nav-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .main-nav-link {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 0.5rem;
+            display: none; /* Hidden on mobile by default */
+        }
+        
+        .nav-cart-tab {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-tab-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+        }
+        
+        .cart-count {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-color);
+        }
+        
+        /* Show main nav links when mobile menu is active */
+        .main-nav-links.active {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            right: 0;
+            background: white;
+            flex-direction: column;
+            padding: 1rem;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        
+        .main-nav-links.active .main-nav-link {
+            display: block;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* About Page Content */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .about-header p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .about-story, .about-mission, .about-team {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .about-story {
+            grid-column: 1 / -1;
+        }
+        
+        .about-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+        
+        .about-section p {
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .team-members {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (min-width: 600px) {
+            .team-members {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 900px) {
+            .team-members {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        .team-member {
+            text-align: center;
+        }
+        
+        .team-member-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1rem;
+            border: 3px solid var(--light-color);
+        }
+        
+        .team-member h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member p {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        
+        .about-values {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (min-width: 600px) {
+            .about-values {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .value-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        
+        .value-icon {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-top: 0.3rem;
+        }
+        
+        .value-content h4 {
+            color: var(--dark-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Responsive Styles */
+        @media (min-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .main-navbar {
+                padding: 1rem 2rem;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .main-nav-link {
+                display: block;
+            }
+            
+            .main-nav-links {
+                position: static;
+                flex-direction: row;
+                background: transparent;
+                box-shadow: none;
+                padding: 0;
+            }
+            
+            .main-nav-links.active {
+                position: static;
+                flex-direction: row;
+                background: transparent;
+                box-shadow: none;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Navigation Bar -->
+    <nav class="main-navbar">
+        <a href="index.html" class="logo">FoodExpress</a>
+        
+        <button class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <div class="main-nav-links">
+            <a href="index.html" class="main-nav-link">Home</a>
+            <a href="about.html" class="main-nav-link active">About</a>
+            <a href="contact.html" class="main-nav-link">Contact</a>
+            
+            <!-- Cart Tab -->
+            <div class="nav-cart-tab">
+                <div class="cart-tab-header">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Page Content -->
+    <main class="about-container">
+        <header class="about-header">
+            <h1>Our Story</h1>
+            <p>Discover the passion and tradition behind FoodExpress, where every dish tells a story of flavor, quality, and culinary excellence.</p>
+        </header>
+        
+        <div class="about-content">
+            <section class="about-story about-section">
+                <h2>How It All Began</h2>
+                <p>Founded in 2010, FoodExpress started as a small family-owned restaurant in the heart of Accra. What began as a humble kitchen serving traditional Ghanaian dishes has grown into a beloved culinary destination known for its authentic flavors and innovative fusion cuisine.</p>
+                <p>Our founder, Chef Kwame Asante, combined his grandmother's traditional recipes with modern culinary techniques to create a menu that honors our heritage while embracing contemporary tastes. Today, we continue this tradition, using only the freshest local ingredients to craft dishes that tell the story of our rich culinary culture.</p>
+            </section>
+            
+            <section class="about-mission about-section">
+                <h2>Our Mission</h2>
+                <p>At FoodExpress, we're committed to providing an exceptional dining experience that celebrates Ghanaian cuisine while pushing culinary boundaries. We believe food should be an adventure that delights all the senses.</p>
+                
+                <div class="about-values">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>Quality Ingredients</h4>
+                            <p>We source fresh, local ingredients from trusted farmers and suppliers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>Passionate Service</h4>
+                            <p>Our team is dedicated to making every dining experience memorable.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>Culinary Innovation</h4>
+                            <p>We blend traditional recipes with modern techniques for unique flavors.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="value-content">
+                            <h4>Community Focus</h4>
+                            <p>We support local producers and give back to our community.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="about-team about-section">
+                <h2>Meet Our Team</h2>
+                <p>Behind every great meal is a team of passionate individuals dedicated to culinary excellence. Our chefs, servers, and staff work together to create unforgettable dining experiences.</p>
+                
+                <div class="team-members">
+                    <div class="team-member">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Chef Ama Serwaa" class="team-member-img">
+                        <h4>Chef Ama Serwaa</h4>
+                        <p>Head Chef</p>
+                        <p>Specializing in traditional Ghanaian cuisine with 15 years of experience.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Kwame Mensah" class="team-member-img">
+                        <h4>Kwame Mensah</h4>
+                        <p>Restaurant Manager</p>
+                        <p>Ensuring every guest receives exceptional service.</p>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Adwoa Boateng" class="team-member-img">
+                        <h4>Adwoa Boateng</h4>
+                        <p>Pastry Chef</p>
+                        <p>Creating delightful desserts that complete your meal.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Mobile Menu Toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mainNavLinks = document.querySelector('.main-nav-links');
+            
+            if (mobileMenuBtn && mainNavLinks) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mainNavLinks.classList.toggle('active');
+                });
+            }
+            
+            // Close mobile menu when clicking on a link
+            document.querySelectorAll('.main-nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    mainNavLinks.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
